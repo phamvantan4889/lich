@@ -1,0 +1,27 @@
+name: Chup hinh nen lich
+on:
+  schedule:
+    - cron: "1 17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  chup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chup trang lich
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu \
+            --hide-scrollbars --window-size=390,844 \
+            --virtual-time-budget=8000 \
+            --screenshot=hinhnen.jpg \
+            "file://$PWD/index.html"
+          ls -lh hinhnen.jpg
+      - name: Luu anh vao repo
+        run: |
+          git config user.name "【entity-github¦canonical_name=GitHub】-actions"
+          git config user.email "actions@【entity-github¦canonical_name=GitHub】.com"
+          git add hinhnen.jpg
+          git commit -m "Hinh nen ngay moi" || echo "Khong co thay doi"
+          git push
