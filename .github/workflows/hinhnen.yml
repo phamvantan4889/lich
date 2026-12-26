@@ -14,9 +14,10 @@ jobs:
         run: |
           google-chrome --headless=new --no-sandbox --disable-gpu \
             --hide-scrollbars --window-size=390,844 \
+          --force-device-scale-factor=3 \
             --virtual-time-budget=8000 \
             --screenshot=hinhnen.jpg \
-            "file://$PWD/index.html"
+            "file://$PWD/index.html?nen=1"
           ls -lh hinhnen.jpg
       - name: Luu anh vao repo
         run: |
