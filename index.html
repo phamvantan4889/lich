@@ -204,4 +204,22 @@ render();loadWeather();
   };
 })();
 </script>
+<script>
+if(new URLSearchParams(location.search).get('nen')==='1'){
+  const st=document.createElement('style');
+  st.textContent=`
+    body{padding-top:185px}
+    .tabs{display:none!important}
+    .wrap{padding-bottom:20px;min-height:auto}
+    .first{min-height:auto!important}
+    .artwrap{height:36dvh!important}
+    .cols{flex:none!important;margin-top:6px}
+    .weather{top:8px!important}
+  `;
+  document.head.appendChild(st);
+  document.querySelectorAll('button').forEach(b=>{
+    if(/Thay ảnh|Ảnh gốc/.test(b.textContent)) b.style.display='none';
+  });
+}
+</script>
 </body></html>
