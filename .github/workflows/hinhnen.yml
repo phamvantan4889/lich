@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Chup trang lich
+        env:
+          TZ: Asia/Ho_Chi_Minh
         run: |
           google-chrome --headless=new --no-sandbox --disable-gpu \
             --hide-scrollbars --window-size=390,844 \
