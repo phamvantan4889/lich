@@ -225,4 +225,70 @@ if(new URLSearchParams(location.search).get('nen')==='1'){
   });
 }
 </script>
+ <!--code ngày giỗ -->
+  <script>
+(function(){
+  const KEY='lich_gio';
+  const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
+  const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+
+  // Lấy ngày âm hôm nay từ cột phải trên tờ lịch
+  function lunarToday(){
+    const r=document.querySelector('.cols .r');
+    if(!r) return null;
+    const m=r.textContent.match(/(\d{1,2})\s*Tháng\s*(\d{1,2})/);
+    return m?{d:+m[1],m:+m[2]}:null;
+  }
+
+  // Hàng nhắc giỗ dưới thanh thứ
+  function showGio(){
+    document.getElementById('gioremind')?.remove();
+    const t=lunarToday(); if(!t) return;
+    const hits=load().filter(g=>g.d===t.d&&g.m===t.m);
+    if(!hits.length) return;
+    const div=document.createElement('div');
+    div.id='gioremind';
+    div.style.cssText='text-align:center;color:#a51f1f;font-weight:800;font-size:16px;padding:10px 8px 2px';
+    div.textContent=hits.map(g=>'🕯 Hôm nay '+g.name).join('  ·  ');
+    document.querySelector('.redbar')?.after(div);
+  }
+
+  // Mục quản lý giỗ trong tab Nhắc việc
+  const tab=document.getElementById('tab3');
+  if(tab){
+    const box=document.createElement('div');
+    box.className='card';
+    box.innerHTML=`<b>Ngày giỗ (âm lịch)</b>
+      <div class="row" style="margin-top:8px">
+        <input id="gioname" placeholder="Tên, vd: Giỗ ông nội" style="flex:2">
+        <input id="giod" type="number" placeholder="Ngày" min="1" max="30">
+        <input id="giom" type="number" placeholder="Tháng" min="1" max="12">
+      </div>
+      <div class="row" style="margin-top:8px"><button id="gioadd">Thêm ngày giỗ</button></div>
+      <div id="giolist"></div>`;
+    tab.appendChild(box);
+    const renderList=()=>{
+      const a=load();
+      document.getElementById('giolist').innerHTML=a.length
+        ? a.map((g,i)=>`<div class="item">🕯 ${g.name} · ${g.d}/${g.m} âm
+            <button class="ghost" data-del="${i}" style="float:right;padding:2px 9px;font-size:12px">Xóa</button></div>`).join('')
+        : '<p class="small">Chưa có ngày giỗ nào.</p>';
+      document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+        const a=load(); a.splice(+b.dataset.del,1); save(a); renderList(); showGio();
+      });
+    };
+    document.getElementById('gioadd').onclick=()=>{
+      const name=document.getElementById('gioname').value.trim();
+      const d=+document.getElementById('giod').value, m=+document.getElementById('giom').value;
+      if(!name||!(d>=1&&d<=30)||!(m>=1&&m<=12)){alert('Nhập đủ tên, ngày 1-30, tháng 1-12');return}
+      const a=load(); a.push({name,d,m}); save(a); renderList(); showGio();
+      document.getElementById('gioname').value='';
+      document.getElementById('giod').value='';
+      document.getElementById('giom').value='';
+    };
+    renderList();
+  }
+  showGio();
+})();
+</script>
 </body></html>
